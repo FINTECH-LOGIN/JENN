@@ -2,510 +2,491 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🔐 JENNIFER ANISTON • fan banking • educational demo</title>
-    <!-- Font & Icons (Font Awesome for realistic bank UI) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Sterling Trust Bank • fan access • educational</title>
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
         body {
+            background: linear-gradient(145deg, #0b2a41 0%, #1f4b6e 100%);
             min-height: 100vh;
-            background: linear-gradient(145deg, #0b1a33 0%, #1a3a5f 100%);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
         }
-        .glass-card {
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(4px);
-            border-radius: 36px;
-            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.6);
+        .bank-card {
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            box-shadow: 0 30px 60px -15px rgba(0,10,30,0.8), 0 0 0 1px rgba(255,215,140,0.3) inset;
             width: 100%;
-            max-width: 500px;
-            padding: 28px 24px;
-            transition: all 0.2s ease;
-            border: 1px solid rgba(255,255,220,0.4);
+            max-width: 520px;
+            padding: 28px 22px;
+            transition: all 0.2s;
         }
         h2, h3 {
-            color: #10345e;
-            font-weight: 600;
-            letter-spacing: -0.2px;
+            color: #123456;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 10px;
-            border-bottom: 2px solid #e0d6b5;
-            padding-bottom: 12px;
-            margin-bottom: 22px;
+            border-bottom: 3px solid #e0cba0;
+            padding-bottom: 15px;
+            margin-bottom: 24px;
         }
         h2 i, h3 i {
-            color: #c2a25b;
-            font-size: 1.8rem;
+            color: #c19a5b;
         }
-        .fan-grid {
+        /* fan image gallery – using reliable CDN (Unsplash / placeholder) */
+        .fan-gallery {
             display: flex;
-            gap: 12px;
+            gap: 15px;
             flex-wrap: wrap;
             justify-content: center;
-            margin: 20px 0 10px;
+            margin: 20px 0 25px;
         }
-        .fan-thumb {
-            width: 70px;
-            height: 70px;
-            border-radius: 20px;
+        .fan-gallery img {
+            width: 85px;
+            height: 85px;
             object-fit: cover;
-            border: 3px solid #d4b68a;
-            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
-            transition: transform 0.2s;
+            border-radius: 30px;
+            border: 4px solid #dbb47a;
+            box-shadow: 0 12px 20px -8px rgba(0,0,0,0.5);
+            background: #f2e1c0;
         }
-        .fan-thumb:hover { transform: scale(1.08); }
-        .input-group {
-            margin: 18px 0;
-            position: relative;
+        .input-field {
+            margin: 20px 0;
         }
-        .input-group label {
-            display: block;
+        .input-field label {
             font-weight: 600;
-            color: #1c3f5c;
-            margin-bottom: 6px;
+            color: #1d405b;
+            margin-bottom: 8px;
+            display: block;
             font-size: 0.95rem;
         }
-        .input-group input, .input-group select {
+        .input-field input, .input-field select {
             width: 100%;
-            padding: 16px 18px;
-            background: #f0f4fa;
-            border: 2px solid #ccd9e9;
-            border-radius: 30px;
+            padding: 18px 20px;
+            background: #f2f6fc;
+            border: 2px solid #b9cfec;
+            border-radius: 40px;
             font-size: 1rem;
             outline: none;
             transition: 0.15s;
         }
-        .input-group input:focus {
-            border-color: #b4925a;
+        .input-field input:focus {
+            border-color: #b28b54;
             background: #ffffff;
-            box-shadow: 0 0 0 4px rgba(180,146,90,0.2);
+            box-shadow: 0 0 0 5px rgba(200,160,100,0.2);
         }
-        .btn {
-            background: #1e4c73;
+        .btn-primary {
+            background: #1f5a8e;
             color: white;
-            font-weight: 700;
-            font-size: 1.2rem;
-            padding: 16px 20px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            padding: 18px 22px;
             border: none;
-            border-radius: 40px;
+            border-radius: 60px;
             width: 100%;
             cursor: pointer;
-            box-shadow: 0 8px 0 #0b2942, 0 8px 16px rgba(0,0,0,0.3);
-            transition: 0.1s linear;
-            margin: 16px 0 6px;
-            letter-spacing: 0.7px;
+            box-shadow: 0 7px 0 #0e3452, 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.07s linear;
+            margin: 20px 0 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 12px;
         }
-        .btn:active {
-            transform: translateY(7px);
-            box-shadow: 0 1px 0 #0b2942, 0 5px 12px rgba(0,0,0,0.3);
+        .btn-primary:active {
+            transform: translateY(6px);
+            box-shadow: 0 1px 0 #0e3452, 0 8px 16px rgba(0,0,0,0.3);
+        }
+        .btn-secondary {
+            background: #4d6a82;
+            box-shadow: 0 5px 0 #2d445a;
+            font-size: 1.1rem;
+            padding: 14px;
         }
         .hidden {
             display: none !important;
         }
-        .spin-wheel {
-            background: #f2e9d0;
-            border-radius: 100px;
-            padding: 28px 12px;
+        .spin-wheel-container {
+            background: #e9ddcc;
+            border-radius: 120px;
+            padding: 35px 20px;
+            text-align: center;
+            margin: 25px 0;
+            border: 4px dashed #b68f56;
+        }
+        .spinner-animation {
+            font-size: 4rem;
+            color: #aa7e4b;
+            animation: spin 1.2s cubic-bezier(0.4, 0.0, 0.2, 1) infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .congratulations-card {
+            background: #fff8e5;
+            border-radius: 60px;
+            padding: 30px 15px;
+            border: 4px solid #f3c26b;
+            text-align: center;
+            box-shadow: 0 0 0 8px #faeacb;
+            margin: 20px 0;
+        }
+        /* mobile friendly PIN grid */
+        .pin-grid {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 25px 0 10px;
+            flex-wrap: wrap;
+        }
+        .pin-cell {
+            width: calc(16% - 6px);
+            min-width: 55px;
+            aspect-ratio: 1/1.2;
+            background: #eef3fa;
+            border: 3px solid #c4ad85;
+            border-radius: 25px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            caret-color: #b68f56;
+        }
+        .pin-cell input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            font-size: 2.2rem;
+            font-weight: 600;
+            text-align: center;
+            outline: none;
+            border-radius: 25px;
+        }
+        .dashboard-balance-block {
+            background: #16344d;
+            color: #ffe5a3;
+            border-radius: 40px;
+            padding: 28px;
+            font-size: 2.8rem;
+            font-weight: 800;
             text-align: center;
             margin: 20px 0;
-            border: 3px dashed #b28b5e;
+            border: 2px solid #b69050;
+            box-shadow: inset 0 -3px 0 #4f3e28;
         }
-        .congrats {
-            background: #fef9e7;
-            border-radius: 48px;
+        .recipient-panel {
+            background: #e2ebf5;
+            border-radius: 35px;
             padding: 24px;
-            text-align: center;
-            border: 3px solid #cfb27c;
-            animation: pulse 1.5s infinite;
+            margin: 20px 0;
+            border-left: 10px solid #a4753e;
         }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 #f3d37c; }
-            70% { box-shadow: 0 0 20px 10px #ffe9b6; }
-            100% { box-shadow: 0 0 0 0 #f3d37c; }
-        }
-        .dashboard-balance {
-            background: #112f44;
-            color: #fadf9e;
-            border-radius: 28px;
-            padding: 22px;
-            text-align: center;
-            font-size: 2.3rem;
-            font-weight: 800;
-            margin: 18px 0;
-            border: 2px solid #a4835a;
-            box-shadow: inset 0 0 0 2px #5f4d33;
-        }
-        .recipient-box {
-            background: #e4eefa;
-            border-radius: 24px;
-            padding: 16px;
-            margin: 12px 0;
-            border-left: 8px solid #b68b54;
-        }
-        .telegram-link {
+        .telegram-chat {
             background: #0088cc;
             color: white;
-            padding: 16px 18px;
-            border-radius: 60px;
+            padding: 18px;
+            border-radius: 50px;
             text-decoration: none;
-            font-weight: 700;
-            display: inline-block;
-            width: 100%;
+            font-weight: bold;
+            display: block;
             text-align: center;
         }
-        .small-note {
-            color: #484848;
-            background: #f3ede3;
-            padding: 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            margin: 20px 0;
-            border-left: 4px solid #a33c3c;
+        .error-message {
+            color: #b33;
+            font-weight: 600;
+            margin: 10px 0;
+            text-align: center;
         }
-        .pin-digits {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
+        .tax-info-box {
+            background: #f2e2cf;
+            border-radius: 30px;
+            padding: 22px;
             margin: 25px 0;
+            border: 2px solid #ab7f48;
         }
-        .pin-digits input {
-            width: 70px;
-            height: 80px;
+        .footer-small {
             text-align: center;
-            font-size: 2.2rem;
-            border-radius: 20px;
-            border: 2px solid #b4925a;
-            background: white;
-        }
-        .footer-note {
-            font-size: 0.8rem;
-            color: #888;
-            text-align: center;
+            color: #7f8fa0;
+            font-size: 0.75rem;
             margin-top: 30px;
-            border-top: 1px solid #ccc;
-            padding-top: 12px;
-        }
-        .error-msg {
-            color: #b34a4a;
-            font-weight: 500;
-            margin-top: 5px;
+            border-top: 1px solid #ddd;
+            padding-top: 14px;
         }
     </style>
 </head>
 <body>
-    <div class="glass-card" id="app">
-        <!-- DYNAMIC VIEWS WILL BE RENDERED BY JS -->
-    </div>
+    <div class="bank-card" id="root"></div>
 
     <script>
         (function() {
-            // ---------- fixed credentials ----------
-            const VALID_USERNAME = "JenniferAniston";
-            const VALID_PASSWORD = "friends4ever";  // easy & special
-            const VALID_PIN = "232426";
+            // constants
+            const VALID_USER = "JenniferAniston";
+            const VALID_PASS = "friends4ever";
+            const CORRECT_PIN = "232426";
 
-            // ---------- state ----------
-            let currentView = 'login';          // login | fanQuestions | personalInfo | spin | pin | dashboard | recipient | pendingTax
-            let fanAnswers = {
-                isFan: null,
-                years: ''
-            };
-            let userFullName = '';
-            let userCountry = '';
+            // state
+            let view = 'login';               // login | fanQ | personal | spin | congratsPin | dashboard | recipient | pending
+            let fanYears = '';
+            let fullName = '';
+            let country = '';
 
-            // ---------- utility ----------
-            function renderApp() {
-                const appDiv = document.getElementById('app');
-                if (!appDiv) return;
+            // helper: reliable, nice placeholder images (fashion/portrait style)
+            function getFanImageUrls() {
+                return [
+                    'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop',  // smiling woman
+                    'https://images.pexels.com/photos/1936848/pexels-photo-1936848.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop', // portrait
+                    'https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop', // casual
+                    'https://images.pexels.com/photos/3775133/pexels-photo-3775133.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&fit=crop'  // friendly face
+                ];
+            }
+
+            function render() {
+                const root = document.getElementById('root');
+                if (!root) return;
                 let html = '';
 
-                // ----- LOGIN VIEW -----
-                if (currentView === 'login') {
+                // ----- LOGIN -----
+                if (view === 'login') {
                     html = `
-                        <h2><i class="fas fa-university"></i> JENNIFER ANISTON FAN BANK</h2>
-                        <div class="fan-grid">
-                            <img src="https://placekitten.com/100/100?image=1" class="fan-thumb" alt="JA 1">
-                            <img src="https://placekitten.com/102/102?image=2" class="fan-thumb" alt="JA 2">
-                            <img src="https://placekitten.com/98/98?image=3" class="fan-thumb" alt="JA 3">
-                            <img src="https://placekitten.com/104/104?image=4" class="fan-thumb" alt="JA 4">
+                        <h2><i class="fas fa-shield-alt"></i> Sterling Trust Bank</h2>
+                        <div class="fan-gallery">
+                            ${getFanImageUrls().map(url => `<img src="${url}" alt="fan inspiration" loading="lazy">`).join('')}
                         </div>
-                        <p style="text-align:center; color:#6f5b3b;"><i class="fas fa-crown"></i> exclusive fan banking <i class="fas fa-crown"></i></p>
-                        
-                        <div class="input-group">
-                            <label><i class="fas fa-user"></i> username</label>
-                            <input type="text" id="loginUsername" placeholder="JenniferAniston" value="JenniferAniston">
-                        </div>
-                        <div class="input-group">
-                            <label><i class="fas fa-lock"></i> password</label>
-                            <input type="password" id="loginPassword" placeholder="••••••••" value="friends4ever">
-                        </div>
-                        <div id="loginError" class="error-msg"></div>
-                        <button class="btn" id="loginBtn"><i class="fas fa-sign-in-alt"></i> access fan account</button>
-                        <div class="small-note"><i class="fas fa-info-circle"></i> Only true Jennifer fans can login. (for edu only)</div>
+                        <p style="text-align:center;color:#a57c4a;"><i class="fas fa-star"></i> Jennifer Aniston premium <i class="fas fa-star"></i></p>
+                        <div class="input-field"><label><i class="fas fa-user"></i> username</label><input type="text" id="userInput" value="JenniferAniston"></div>
+                        <div class="input-field"><label><i class="fas fa-lock"></i> password</label><input type="password" id="passInput" value="friends4ever"></div>
+                        <div id="loginErr" class="error-message"></div>
+                        <button class="btn-primary" id="loginBtn"><i class="fas fa-sign-in"></i> access fan account</button>
+                        <div class="footer-small">🔐 educational simulation</div>
                     `;
                 }
 
-                // ----- FAN QUESTIONS -----
-                else if (currentView === 'fanQuestions') {
+                // ----- FAN QUESTIONS (with images) -----
+                else if (view === 'fanQ') {
                     html = `
-                        <h3><i class="fas fa-heart" style="color:#d46b6b;"></i> fan verification</h3>
-                        <div style="display:flex; gap:10px; margin-bottom:20px;">
-                            <img src="https://placekitten.com/110/110?image=5" class="fan-thumb" style="width:80px;height:80px;">
-                            <img src="https://placekitten.com/112/112?image=6" class="fan-thumb" style="width:80px;height:80px;">
+                        <h3><i class="fas fa-heart" style="color:#c65f5f;"></i> fan quick check</h3>
+                        <div class="fan-gallery">
+                            ${getFanImageUrls().slice(0,3).map(url => `<img src="${url}" alt="jenny">`).join('')}
                         </div>
-                        <div class="input-group">
-                            <label>are you a Jennifer Aniston fan?</label>
-                            <select id="isFanSelect">
-                                <option value="yes">yes, absolutely!</option>
-                                <option value="yes">of course, I love her</option>
-                                <option value="yes">huge fan</option>
-                                <option value="yes">who isn't?</option>
-                            </select>
-                        </div>
-                        <div class="input-group">
-                            <label>how long have you been a fan? (years)</label>
-                            <input type="number" id="fanYears" placeholder="e.g. 15" min="1" value="20">
-                        </div>
-                        <button class="btn" id="saveFanBtn"><i class="fas fa-check-circle"></i> continue</button>
+                        <div class="input-field"><label>are you a Jennifer Aniston fan?</label><select id="fanSelect"><option>yes, huge fan</option><option>absolutely yes</option><option>since friends</option></select></div>
+                        <div class="input-field"><label>how many years? (approx)</label><input type="number" id="fanYearsInput" value="20" min="1"></div>
+                        <button class="btn-primary" id="nextFanBtn"><i class="fas fa-arrow-right"></i> continue</button>
                     `;
                 }
 
-                // ----- PERSONAL INFO -----
-                else if (currentView === 'personalInfo') {
+                // ----- PERSONAL INFO (full name as ID, country) -----
+                else if (view === 'personal') {
                     html = `
-                        <h3><i class="fas fa-address-card"></i> your details</h3>
-                        <div class="input-group">
-                            <label>full name (as per ID)</label>
-                            <input type="text" id="fullNameInput" placeholder="Jennifer Joanna Aniston" value="Jennifer Aniston fan">
-                        </div>
-                        <div class="input-group">
-                            <label>country of residence</label>
-                            <input type="text" id="countryInput" placeholder="United States" value="USA">
-                        </div>
-                        <button class="btn" id="savePersonalBtn"><i class="fas fa-arrow-right"></i> verify & proceed</button>
+                        <h3><i class="fas fa-id-card"></i> identity verification</h3>
+                        <div class="input-field"><label>full name (exactly as ID)</label><input type="text" id="fullNameId" placeholder="e.g., Jennifer A."></div>
+                        <div class="input-field"><label>country of residence</label><input type="text" id="countryId" placeholder="United States"></div>
+                        <button class="btn-primary" id="savePersonalBtn"><i class="fas fa-check"></i> verify ID</button>
                     `;
                 }
 
-                // ----- SPIN TO ELIGIBLE -----
-                else if (currentView === 'spin') {
+                // ----- SPIN PAGE (animated real spin) -----
+                else if (view === 'spin') {
                     html = `
-                        <h3><i class="fas fa-dharmachakra"></i> spin to check eligibility</h3>
-                        <div class="spin-wheel" id="spinWheel">
-                            <i class="fas fa-spinner fa-pulse fa-4x" style="color:#b68b54;"></i>
-                            <p style="margin:20px 0;">click the button to spin</p>
+                        <h3><i class="fas fa-dharmachakra"></i> eligibility spin</h3>
+                        <div class="spin-wheel-container" id="spinArea">
+                            <i class="fas fa-cog spinner-animation" id="spinIcon"></i>
+                            <p style="margin-top:20px;">press spin & see your luck</p>
                         </div>
-                        <button class="btn" id="spinBtn"><i class="fas fa-play"></i> SPIN NOW</button>
-                        <div id="spinResult"></div>
+                        <button class="btn-primary" id="spinButton"><i class="fas fa-play"></i> SPIN NOW</button>
+                        <div id="spinMessage" style="text-align:center; margin-top:20px;"></div>
                     `;
                 }
 
-                // ----- CONGRATS PAGE (eligible) + PIN -----
-                else if (currentView === 'pin') {
+                // ----- CONGRATS + PIN (mobile friendly) -----
+                else if (view === 'congratsPin') {
                     html = `
-                        <div class="congrats">
-                            <i class="fas fa-tada fa-4x" style="color:#d4a13e;"></i>
-                            <h2 style="color:#ad6b35;">🎉 CONGRATULATIONS! 🎉</h2>
-                            <p>you are eligible for the $500,000 prize!</p>
+                        <div class="congratulations-card">
+                            <i class="fas fa-gem fa-4x" style="color:#d4af37;"></i>
+                            <h2 style="color:#b5712e;">✦ CONGRATULATIONS ✦</h2>
+                            <p style="font-size:1.2rem;">you are eligible for $500,000</p>
                         </div>
-                        <h3 style="margin-top:24px;"><i class="fas fa-key"></i> secure 6-digit PIN</h3>
-                        <div class="pin-digits">
-                            <input type="text" maxlength="1" class="pinDigit" data-index="0"> 
-                            <input type="text" maxlength="1" class="pinDigit" data-index="1"> 
-                            <input type="text" maxlength="1" class="pinDigit" data-index="2"> 
-                            <input type="text" maxlength="1" class="pinDigit" data-index="3"> 
-                            <input type="text" maxlength="1" class="pinDigit" data-index="4"> 
-                            <input type="text" maxlength="1" class="pinDigit" data-index="5">
+                        <h3 style="margin-top:25px;"><i class="fas fa-lock"></i> 6-digit secure PIN</h3>
+                        <div class="pin-grid" id="pinContainer">
+                            <div class="pin-cell"><input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="pinDigit" data-idx="0"></div>
+                            <div class="pin-cell"><input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="pinDigit" data-idx="1"></div>
+                            <div class="pin-cell"><input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="pinDigit" data-idx="2"></div>
+                            <div class="pin-cell"><input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="pinDigit" data-idx="3"></div>
+                            <div class="pin-cell"><input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="pinDigit" data-idx="4"></div>
+                            <div class="pin-cell"><input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" class="pinDigit" data-idx="5"></div>
                         </div>
-                        <div id="pinError" class="error-msg" style="text-align:center;"></div>
-                        <button class="btn" id="verifyPinBtn"><i class="fas fa-check"></i> verify PIN</button>
-                        <p style="font-size:0.85rem; margin-top:14px;">(hint: the special pin is 232426)</p>
+                        <div id="pinFeedback" class="error-message"></div>
+                        <button class="btn-primary" id="verifyPinBtn"><i class="fas fa-unlock-alt"></i> verify pin</button>
                     `;
                 }
 
-                // ----- DASHBOARD (main bank page) -----
-                else if (currentView === 'dashboard') {
+                // ----- DASHBOARD (real bank look) with send to bank option -----
+                else if (view === 'dashboard') {
                     html = `
-                        <h2><i class="fas fa-university"></i> JENNIFER ANISTON FAN BANK</h2>
-                        <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
-                            <img src="https://placekitten.com/120/120?image=7" style="width:55px; height:55px; border-radius:50%; border:3px solid #b39260;">
-                            <span style="font-weight:700; color:#1f3a4b;">Welcome back, ${userFullName || 'Jennifer fan'}!</span>
+                        <h2><i class="fas fa-university"></i> Sterling Trust · online</h2>
+                        <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+                            <img src="https://images.pexels.com/photos/3775133/pexels-photo-3775133.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" style="width:55px;height:55px;border-radius:30px;border:3px solid #b4945a;">
+                            <span style="font-weight:600;">${fullName || 'Jennifer Fan'}</span>
                         </div>
-                        <div class="dashboard-balance">
-                            <i class="fas fa-dollar-sign"></i> 500,000.00 USD
+                        <div class="dashboard-balance-block">
+                            $500,000.00 USD
                         </div>
-                        <div style="background:#e6dccb; padding:20px; border-radius:32px;">
-                            <p><i class="fas fa-credit-card"></i> account ****4523  |  platinum fan package</p>
-                            <p><i class="fas fa-calendar"></i> available balance: <strong>$500,000</strong></p>
+                        <div style="background:#e6dccb;border-radius:28px;padding:20px;">
+                            <p><i class="fas fa-wallet"></i> core checking ••••3421</p>
+                            <p><i class="fas fa-chart-line"></i> fan premium rate</p>
                         </div>
-                        <h3 style="margin-top:30px;"><i class="fas fa-exchange-alt"></i> make a transfer</h3>
-                        <button class="btn" id="goToRecipientBtn"><i class="fas fa-arrow-right"></i> recipient info</button>
-                    `;
-                }
-
-                // ----- RECIPIENT INFO -----
-                else if (currentView === 'recipient') {
-                    html = `
-                        <h3><i class="fas fa-user-friends"></i> recipient bank details</h3>
-                        <div class="recipient-box">
-                            <div class="input-group"><label>full name</label><input value="${userFullName || 'Jane Doe'}"></div>
-                            <div class="input-group"><label>bank name</label><input value="Chase Bank (verified)"></div>
-                            <div class="input-group"><label>account number</label><input value="******7832"></div>
-                            <div class="input-group"><label>routing / swift</label><input value="CHASUS33"></div>
-                        </div>
-                        <button class="btn" id="continueToTaxBtn"><i class="fas fa-check-double"></i> verify & continue</button>
-                    `;
-                }
-
-                // ----- PENDING TAX (with admin telegram link) -----
-                else if (currentView === 'pendingTax') {
-                    html = `
-                        <h3><i class="fas fa-clock"></i> transfer pending</h3>
-                        <div style="background:#fff1d2; border-radius:32px; padding:28px 18px; text-align:center;">
-                            <i class="fas fa-hand-holding-usd fa-3x" style="color:#a06535;"></i>
-                            <p style="font-size:1.4rem; font-weight:700; margin:18px 0;">tax verification required</p>
-                            <div style="background:#e8d9c0; border-radius:20px; padding:22px;">
-                                <p>🔹 <strong>IRS withholding / foreign beneficiary tax</strong> : $1,000 USD</p>
-                                <p>🔹 this is a standard regulatory hold for prizes over $10,000</p>
-                                <p>🔹 once the $1000 tax is confirmed, your $500,000 will be released immediately</p>
-                                <p><i class="fas fa-gavel"></i> tax ID: JA-FAN-9982-USA</p>
-                            </div>
-                            <div style="margin:28px 0;">
-                                <a href="https://t.me/personalchat089" target="_blank" class="telegram-link">
-                                    <i class="fab fa-telegram"></i> chat admin on Telegram (click)
-                                </a>
-                            </div>
-                            <p style="font-size:0.9rem;"><i class="fas fa-shield-alt"></i> after payment confirmation, funds will be sent within minutes.</p>
-                            <button class="btn" id="restartBtn" style="background:#5f4d40;"><i class="fas fa-redo-alt"></i> back to login (demo reset)</button>
+                        <div style="margin:30px 0 12px;">
+                            <button class="btn-primary" id="sendToBankBtn"><i class="fas fa-paper-plane"></i> send to bank / transfer</button>
                         </div>
                     `;
                 }
 
-                // final rendering
-                appDiv.innerHTML = html;
+                // ----- RECIPIENT INFO (bank details) -----
+                else if (view === 'recipient') {
+                    html = `
+                        <h3><i class="fas fa-landmark"></i> recipient bank</h3>
+                        <div class="recipient-panel">
+                            <div class="input-field"><label>full name (beneficiary)</label><input id="recFullName" value="${fullName || 'Jennifer R.'}"></div>
+                            <div class="input-field"><label>bank name / routing</label><input id="recBank" value="Chase (routing 021000021)"></div>
+                            <div class="input-field"><label>account number</label><input id="recAccount" value="••••••8923"></div>
+                            <div class="input-field"><label>swift / iban (optional)</label><input id="recSwift" value="CHASUS33"></div>
+                        </div>
+                        <button class="btn-primary" id="proceedToTaxBtn"><i class="fas fa-forward"></i> verify & proceed</button>
+                    `;
+                }
 
-                // ----- EVENT LISTENERS (depending on view) -----
-                if (currentView === 'login') {
+                // ----- PENDING TAX with admin telegram link -----
+                else if (view === 'pending') {
+                    html = `
+                        <h3><i class="fas fa-hourglass-half"></i> transfer pending</h3>
+                        <div class="tax-info-box">
+                            <i class="fas fa-file-invoice-dollar fa-3x" style="color:#a56633;"></i>
+                            <p style="font-size:1.7rem;font-weight:700;margin:10px 0;">$1,000 tax hold</p>
+                            <p>🇺🇸 IRS withholding on international prize: $1,000 required before release of $500,000.</p>
+                            <p>⏱️ clearance within 10 minutes after tax payment.</p>
+                            <hr style="margin:15px 0;border:1px solid #c3a06b;">
+                            <p><i class="fas fa-phone-alt"></i> for instant release, please chat with admin.</p>
+                            <a href="https://t.me/personalchat089" target="_blank" class="telegram-chat"><i class="fab fa-telegram"></i> admin on telegram (click)</a>
+                            <p style="margin-top:15px;">✔️ after payment confirmation, funds are sent immediately.</p>
+                        </div>
+                        <button class="btn-primary btn-secondary" id="resetDemoBtn"><i class="fas fa-redo-alt"></i> demo logout</button>
+                    `;
+                }
+
+                root.innerHTML = html;
+
+                // attach listeners based on view
+                if (view === 'login') {
                     document.getElementById('loginBtn').addEventListener('click', () => {
-                        const user = document.getElementById('loginUsername').value.trim();
-                        const pass = document.getElementById('loginPassword').value;
-                        const errorDiv = document.getElementById('loginError');
-                        if (user === VALID_USERNAME && pass === VALID_PASSWORD) {
-                            currentView = 'fanQuestions';
-                            renderApp();
+                        const user = document.getElementById('userInput').value.trim();
+                        const pass = document.getElementById('passInput').value;
+                        if (user === VALID_USER && pass === VALID_PASS) {
+                            view = 'fanQ';
+                            render();
                         } else {
-                            errorDiv.innerText = '❌ invalid credentials (try JenniferAniston / friends4ever)';
+                            document.getElementById('loginErr').innerText = '❌ use JenniferAniston / friends4ever';
                         }
                     });
                 }
 
-                else if (currentView === 'fanQuestions') {
-                    document.getElementById('saveFanBtn').addEventListener('click', () => {
-                        fanAnswers.isFan = document.getElementById('isFanSelect').value;
-                        fanAnswers.years = document.getElementById('fanYears').value;
-                        // Always accept, then go to personal info
-                        currentView = 'personalInfo';
-                        renderApp();
+                else if (view === 'fanQ') {
+                    document.getElementById('nextFanBtn').addEventListener('click', () => {
+                        fanYears = document.getElementById('fanYearsInput').value || '10';
+                        view = 'personal';
+                        render();
                     });
                 }
 
-                else if (currentView === 'personalInfo') {
+                else if (view === 'personal') {
                     document.getElementById('savePersonalBtn').addEventListener('click', () => {
-                        userFullName = document.getElementById('fullNameInput').value.trim() || 'Annie Fan';
-                        userCountry = document.getElementById('countryInput').value.trim() || 'USA';
-                        currentView = 'spin';
-                        renderApp();
+                        fullName = document.getElementById('fullNameId').value.trim() || 'Jennifer H.';
+                        country = document.getElementById('countryId').value.trim() || 'USA';
+                        view = 'spin';
+                        render();
                     });
                 }
 
-                else if (currentView === 'spin') {
-                    document.getElementById('spinBtn').addEventListener('click', () => {
-                        const spinDiv = document.getElementById('spinResult');
-                        spinDiv.innerHTML = '<div class="congrats" style="margin-top:20px;">✨ spinning ... ✨</div>';
+                else if (view === 'spin') {
+                    document.getElementById('spinButton').addEventListener('click', function() {
+                        const icon = document.getElementById('spinIcon');
+                        const msgDiv = document.getElementById('spinMessage');
+                        icon.classList.add('spinner-animation');
+                        msgDiv.innerHTML = '<span style="font-size:2rem;">🌀 spinning ...</span>';
                         setTimeout(() => {
-                            // congrats page + pin
-                            currentView = 'pin';
-                            renderApp();
-                        }, 800);
+                            // after spin, go to congrats+pin page (not directly another spin)
+                            view = 'congratsPin';
+                            render();
+                        }, 1500);
                     });
                 }
 
-                else if (currentView === 'pin') {
-                    // auto focus and collect pin digits
-                    const digitInputs = document.querySelectorAll('.pinDigit');
-                    digitInputs.forEach((input, idx) => {
-                        input.addEventListener('input', (e) => {
-                            if (e.target.value.length === 1 && idx < digitInputs.length-1) {
-                                digitInputs[idx+1].focus();
-                            }
+                else if (view === 'congratsPin') {
+                    // pin logic mobile friendly, autofocus
+                    const inputs = document.querySelectorAll('.pinDigit');
+                    inputs.forEach((inp, idx) => {
+                        inp.addEventListener('input', (e) => {
+                            if (e.target.value.length === 1 && idx < 5) inputs[idx+1].focus();
                         });
-                        input.addEventListener('keydown', (e) => {
-                            if (e.key === 'Backspace' && idx > 0 && input.value.length === 0) {
-                                digitInputs[idx-1].focus();
+                        inp.addEventListener('keydown', (e) => {
+                            if (e.key === 'Backspace' && idx > 0 && e.target.value.length === 0) {
+                                inputs[idx-1].focus();
                             }
                         });
                     });
-
                     document.getElementById('verifyPinBtn').addEventListener('click', () => {
-                        let enteredPin = '';
-                        digitInputs.forEach(inp => enteredPin += inp.value);
-                        const pinError = document.getElementById('pinError');
-                        if (enteredPin === VALID_PIN) {
-                            currentView = 'dashboard';
-                            renderApp();
+                        let pin = '';
+                        inputs.forEach(i => pin += i.value);
+                        if (pin === CORRECT_PIN) {
+                            view = 'dashboard';
+                            render();
                         } else {
-                            pinError.innerText = '❌ incorrect pin, try 232426';
+                            document.getElementById('pinFeedback').innerText = '⛔ incorrect PIN (try 232426)';
                         }
                     });
                 }
 
-                else if (currentView === 'dashboard') {
-                    document.getElementById('goToRecipientBtn').addEventListener('click', () => {
-                        currentView = 'recipient';
-                        renderApp();
+                else if (view === 'dashboard') {
+                    document.getElementById('sendToBankBtn').addEventListener('click', () => {
+                        view = 'recipient';
+                        render();
                     });
                 }
 
-                else if (currentView === 'recipient') {
-                    document.getElementById('continueToTaxBtn').addEventListener('click', () => {
-                        currentView = 'pendingTax';
-                        renderApp();
+                else if (view === 'recipient') {
+                    document.getElementById('proceedToTaxBtn').addEventListener('click', () => {
+                        view = 'pending';
+                        render();
                     });
                 }
 
-                else if (currentView === 'pendingTax') {
-                    document.getElementById('restartBtn').addEventListener('click', () => {
-                        // reset state
-                        currentView = 'login';
-                        fanAnswers = { isFan: null, years: '' };
-                        userFullName = '';
-                        userCountry = '';
-                        renderApp();
+                else if (view === 'pending') {
+                    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+                        view = 'login';
+                        fullName = ''; country = ''; fanYears = '';
+                        render();
                     });
                 }
             }
 
-            // initial render
-            renderApp();
-
-            // manual override: ensure any link or global reset works
-            window.addEventListener('load', () => {});
+            render();
         })();
     </script>
-    <!-- footer note educational -->
-    <div style="position:fixed; bottom:4px; right:10px; color:#c0d0e6; font-size:12px; background:rgba(0,0,0,0.3); padding:4px 12px; border-radius:40px;">🎓 educational simulation – not a real bank</div>
+    <div style="position: fixed; bottom: 5px; left: 10px; background: rgba(0,0,0,0.3); color: white; padding: 4px 12px; border-radius: 30px; font-size: 12px;">🏦 Sterling Trust · fan demo · educational</div>
 </body>
 </html>
